@@ -525,6 +525,7 @@ export const works: Work[] = [
     title: '言霊の塔',
     subtitle: 'kotodama-tower',
     tier: 'listed',
+    demo: 'demo/kotodama-tower/',
     thumb: 'works/kotodama-tower/thumb.webp',
     tagline: '日本語ローマ字タイピングの上達を目的にした、リズムゲーム要素のあるローグライク。',
     summary: [

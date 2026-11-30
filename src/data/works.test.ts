@@ -110,7 +110,7 @@ describe('作品データ', () => {
 
   it('サイト内のデモは public/ に実在する', () => {
     const demos = works.filter((w) => w.demo)
-    expect(demos.map((w) => w.slug)).toEqual(['natsu-yoi', 'yoigatari'])
+    expect(demos.map((w) => w.slug)).toEqual(['natsu-yoi', 'kotodama-tower', 'yoigatari'])
     for (const w of demos) {
       expect(w.demo).toMatch(/^demo\/[a-z0-9-]+\/$/)
       expect(publicFiles.has(`/public/${w.demo ?? ''}index.html`), w.slug).toBe(true)
