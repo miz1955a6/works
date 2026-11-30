@@ -45,7 +45,7 @@ export const processSections: ProcessSection[] = [
     table: {
       head: ['作業', '誰が決めるか'],
       rows: [
-        ['コミット・PR の作成', 'AI に任せる'],
+        ['コミット・PR の作成', 'AIに任せる'],
         ['設計を覆す・範囲を変える', '作業を止めて人に聞く'],
         ['main への直接 push・データの破棄', '必ず人が確認する'],
       ],

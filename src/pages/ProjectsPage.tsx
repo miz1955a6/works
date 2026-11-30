@@ -13,10 +13,10 @@ export function ProjectsPage() {
         <SectionLabel num="目録" title="作品" en="works" id="projects-title" as="h1" />
         <div className="chapter__body">
           <p className="lead" data-reveal>
-            {works.length}の作品
+            全{works.length}作品
           </p>
           <p className="text" data-reveal>
-            業務アプリから、ゲーム、教材まで。それぞれのページに、決めたことと確かめ方を書いています。
+            業務アプリから、ゲーム、教材まで。それぞれのページで、作ったものと確かめ方を紹介しています。
           </p>
         </div>
       </section>

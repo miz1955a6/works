@@ -64,7 +64,7 @@ export function HomePage() {
             確かめてから出す。
           </p>
           <p className="text" data-reveal>
-            何を作り、どこまでを道具に任せ、出来たものをどう確かめるか。作品づくりで続けている進め方と、そこから学んだことをまとめました。
+            何を作り、どこまでを道具に任せ、出来たものをどう確かめるか。作品づくりで続けている進め方を、4つにまとめました。
           </p>
           <p data-reveal>
             <Link to={paths.process} className="quiet-link">
