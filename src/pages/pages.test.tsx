@@ -116,12 +116,12 @@ describe('作品ページ', () => {
 })
 
 describe('作り方', () => {
-  it('7つの節があり、目次から辿れる', async () => {
+  it('4つの節があり、目次から辿れる', async () => {
     renderAt('/process')
     await screen.findByRole('heading', { level: 1, name: '作り方' })
     const toc = screen.getByRole('navigation', { name: '目次' })
     const items = within(toc).getAllByRole('link')
-    expect(items).toHaveLength(7)
+    expect(items).toHaveLength(4)
     for (const a of items) {
       const id = a.getAttribute('href')?.slice(1) ?? ''
       expect(document.getElementById(id)).not.toBeNull()

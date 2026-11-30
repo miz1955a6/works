@@ -1,5 +1,5 @@
 import { SectionLabel } from '../components/SectionLabel'
-import { processIntro, processSections } from '../data/process'
+import { processIntro, processOutro, processSections } from '../data/process'
 import { useReveal } from '../hooks/useReveal'
 import { kanjiNumber } from '../lib/kanjiNumber'
 import { pageTitle } from '../lib/title'
@@ -10,7 +10,7 @@ export function ProcessPage() {
     <article ref={ref} className="page">
       <title>{pageTitle('作り方')}</title>
       <header className="chapter chapter--head">
-        <SectionLabel num="覚え書き" title="作り方" en="process" as="h1" />
+        <SectionLabel num="其の三" title="作り方" en="process" as="h1" />
         <div className="chapter__body">
           <p className="lead" data-reveal>
             {processIntro.title}
@@ -42,7 +42,7 @@ export function ProcessPage() {
                 <span className="block__num">{kanjiNumber(i + 1)}</span>
                 {s.title}
               </h2>
-              {s.lead && <p className="text">{s.lead}</p>}
+              <p className="text">{s.lead}</p>
               {s.flow && (
                 <ol className="flow" aria-label="作業の流れ">
                   {s.flow.map((f) => (
@@ -77,25 +77,10 @@ export function ProcessPage() {
                   ))}
                 </ul>
               )}
-              {s.extra && (
-                <>
-                  <h3 className="subhead subhead--small">{s.extra.title}</h3>
-                  <ul className="lines">
-                    {s.extra.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {s.after?.map((p) => (
-                <p key={p} className="text">
-                  {p}
-                </p>
-              ))}
             </section>
           ))}
-          <p className="small">
-            記録 — 開発の標準（v1.12.1、振り返り3件、決定記録19件）、PunchLog と DSStudy の振り返り
+          <p className="text" data-reveal>
+            {processOutro}
           </p>
         </div>
       </div>
