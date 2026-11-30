@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest'
+import { findWork, groupedWorks, neighbors, TIERS, works } from '.'
+
+describe('作品データ', () => {
+  it('slug が重複せず、URL に使える形になっている', () => {
+    const slugs = works.map((w) => w.slug)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  })
+
+  it('主な作品は PunchLog・untrodden・PictureEditor・CodeAnalyser の4件', () => {
+    const featured = works.filter((w) => w.tier === 'featured').map((w) => w.title)
+    expect(featured).toEqual(['PunchLog', 'untrodden', 'PictureEditor', 'CodeAnalyser'])
+  })
+
+  it('すべての作品に、一言・概要・使用技術・AIの使い方がある', () => {
+    for (const w of works) {
+      expect(w.tagline, w.slug).not.toBe('')
+      expect(w.summary.length, w.slug).toBeGreaterThan(0)
+      expect(w.tech.length, w.slug).toBeGreaterThan(0)
+      expect(w.ai.tools.length, w.slug).toBeGreaterThan(0)
+      expect(w.ai.description.length, w.slug).toBeGreaterThan(0)
+    }
+  })
+
+  it('主な作品は、設計・役割・品質まで書いてある', () => {
+    for (const w of works.filter((x) => x.tier === 'featured')) {
+      expect(w.decisions?.length, w.slug).toBeGreaterThan(0)
+      expect(w.role?.length, w.slug).toBeGreaterThan(0)
+      expect(w.quality?.length, w.slug).toBeGreaterThan(0)
+    }
+  })
+
+  it('画面のパスは public/ からの相対パス', () => {
+    for (const w of works) {
+      for (const m of w.media ?? []) {
+        expect(m.src, w.slug).not.toMatch(/^\//)
+        expect(m.alt, w.slug).not.toBe('')
+      }
+    }
+  })
+
+  it('外部リンクは https のみ', () => {
+    for (const w of works) {
+      for (const l of w.links ?? []) expect(l.url, w.slug).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('公開しないリポジトリへのリンクを載せていない', () => {
+    const repoLinks = works
+      .flatMap((w) => w.links ?? [])
+      .filter((l) => l.url.includes('github.com'))
+    expect(repoLinks.map((l) => l.url)).toEqual(['https://github.com/miz1955a6/untrodden'])
+  })
+
+  it('一覧は区分の順に並ぶ', () => {
+    const tiers = groupedWorks().map((g) => g.tier)
+    expect(tiers).toEqual([...TIERS])
+  })
+
+  it('findWork は存在しない slug で undefined を返す', () => {
+    expect(findWork('punchlog')?.title).toBe('PunchLog')
+    expect(findWork('nope')).toBeUndefined()
+  })
+
+  it('前後の作品は一覧の並び順になる', () => {
+    expect(neighbors('punchlog').prev).toBeUndefined()
+    expect(neighbors('punchlog').next?.slug).toBe('untrodden')
+    const last = groupedWorks().at(-1)?.works.at(-1)
+    expect(last && neighbors(last.slug).next).toBeUndefined()
+    expect(neighbors('nope')).toEqual({})
+  })
+})
