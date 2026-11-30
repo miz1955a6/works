@@ -300,9 +300,38 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         },
         {
           title: '確かめる',
-          nodes: [{ label: '演習', note: 'node --test で採点' }, { label: '型チェック・lint' }],
+          nodes: [
+            { label: '演習', note: 'node --test で採点' },
+            { label: '型チェック' },
+            { label: '本文の照合', note: '作成者が実行結果と突き合わせる' },
+          ],
         },
         { title: '配る', nodes: [{ label: 'HTML サイト', note: 'Markdown から生成' }] },
+      ],
+    },
+    {
+      kind: 'flow',
+      title: '学びの流れ',
+      caption: '講師なしで、教材だけで答え合わせまで進める',
+      lanes: [
+        {
+          title: '進む順',
+          nodes: [
+            { label: 'どこから始めるか', note: 'README の確認 5 問' },
+            { label: '基礎編', note: '任意。JS で基礎を確かめ直す' },
+            { label: '本編', note: 'TypeScript の要点' },
+            { label: '実践編・React 編', note: '任意。アプリのコードを読む' },
+          ],
+        },
+        {
+          title: '各章の中',
+          nodes: [
+            { label: '説明と動く例' },
+            { label: '結果を予測する' },
+            { label: '実行して確かめる' },
+            { label: '演習を書く', note: 'テストと型チェックで答え合わせ' },
+          ],
+        },
       ],
     },
   ],

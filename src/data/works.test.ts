@@ -11,9 +11,9 @@ describe('作品データ', () => {
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   })
 
-  it('主な作品は PunchLog・untrodden・PictureEditor・CodeAnalyser の4件', () => {
+  it('主な作品は PunchLog・untrodden・PictureEditor・TypeScript 入門の4件', () => {
     const featured = works.filter((w) => w.tier === 'featured').map((w) => w.title)
-    expect(featured).toEqual(['PunchLog', 'untrodden', 'PictureEditor', 'CodeAnalyser'])
+    expect(featured).toEqual(['PunchLog', 'untrodden', 'PictureEditor', 'TypeScript 入門'])
   })
 
   it('すべての作品に、一言・概要・使用技術・AIの使い方がある', () => {
@@ -81,5 +81,12 @@ describe('作品データ', () => {
         expect(m.src.startsWith(`works/${w.slug}/`), m.src).toBe(true)
         expect(m.alt.length).toBeGreaterThan(4)
       }
+  })
+
+  it('サムネイルのファイルが public/ にあり、主な作品には必ずある', () => {
+    for (const w of works) {
+      if (w.thumb) expect(publicFiles.has(`/public/${w.thumb}`), w.thumb).toBe(true)
+      if (w.tier === 'featured') expect(w.thumb, w.slug).toBeDefined()
+    }
   })
 })

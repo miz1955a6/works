@@ -10,6 +10,7 @@ export const works: Work[] = [
     title: 'PunchLog',
     subtitle: '中小企業向けの勤怠管理',
     tier: 'featured',
+    thumb: 'works/punchlog/thumb.webp',
     tagline:
       '打刻から承認・月次締め・客先常駐の請求ビューまで、「業務アプリとしての正しさ」を重視して作った勤怠管理アプリ。',
     summary: [
@@ -98,6 +99,7 @@ export const works: Work[] = [
     title: 'untrodden',
     subtitle: '歩いた道を塗る散歩アプリ',
     tier: 'featured',
+    thumb: 'works/untrodden/thumb.webp',
     tagline: '歩いた道を地図に塗り、近所のまだ歩いていない道を見つけられる iPhone 向けの PWA。',
     summary: [
       '散歩の軌跡を道路に当てはめて、交差点ごとの区間単位で塗ります。近所（500m / 1km / 2km）の踏破率、約250m四方のマスの「制覇」、未踏の道への道案内、GPX の取り込みと書き出し、オフライン記録に対応しました。',
@@ -174,6 +176,7 @@ export const works: Work[] = [
     title: 'PictureEditor',
     subtitle: '端末内で完結する画像エディタ',
     tier: 'featured',
+    thumb: 'works/picture-editor/thumb.webp',
     tagline:
       '説明画像やSNS用の画像を、少ない操作で整えるブラウザの画像エディタ。画像はサーバーに送らない。',
     summary: [
@@ -253,7 +256,8 @@ export const works: Work[] = [
     slug: 'code-analyser',
     title: 'CodeAnalyser',
     subtitle: 'Laravel のコード読解を助けるツール',
-    tier: 'featured',
+    tier: 'listed',
+    thumb: 'works/code-analyser/thumb.webp',
     tagline:
       'Laravel + Inertia + React のアプリを解析し、画面・ルート・コードのつながりを見せて、コードを読む学習を助けるツール。',
     summary: [
@@ -307,6 +311,7 @@ export const works: Work[] = [
     title: '夏宵',
     subtitle: 'natsu-yoi',
     tier: 'listed',
+    thumb: 'works/natsu-yoi/thumb.webp',
     tagline:
       '花火が上がり、スクロールとともに夜が更けていく「宴のあと」がテーマのポートフォリオトップ。',
     summary: [
@@ -352,6 +357,7 @@ export const works: Work[] = [
     title: '言霊の塔',
     subtitle: 'kotodama-tower',
     tier: 'listed',
+    thumb: 'works/kotodama-tower/thumb.webp',
     tagline: '日本語ローマ字タイピングの上達を目的にした、リズムゲーム要素のあるローグライク。',
     summary: [
       '全100階の塔を階ごとに選んで挑み、各階の主をタイピングで倒します。ローマ字の複数の打ち方を受け付ける自作エンジン、拍に合わせると貯まる FEVER、150種のアイテム図鑑と装備、4段階の難易度があります。',
@@ -430,12 +436,21 @@ export const works: Work[] = [
     slug: 'ts-lecture',
     title: 'TypeScript 入門',
     subtitle: 'PHP経験者向けの自習教材',
-    tier: 'listed',
+    tier: 'featured',
+    thumb: 'works/ts-lecture/thumb.webp',
     tagline: 'PHP を学んだ人が、講師なしで TypeScript のコードを読めるようになるための教材。',
     summary: [
       '基礎編・本編・実践編・React 編の構成で、各章を「説明 → 動く例 → 予測 → 確かめる → 少し直す → 書く」の順に進めます。演習はテストと型チェックで自分で答え合わせできます。HTML 版も生成します。',
     ],
     tech: ['TypeScript', 'Node.js（node --test）', 'Vite', 'React', 'oxlint'],
+    decisions: [
+      '本編は要点とコード例に絞り、網羅はしない。詳しい解説は JavaScript Primer とサバイバルTypeScript の該当ページへ案内する',
+      'PHP との比較は「PHPでは」のコラムにだけ書き、本文は PHP を知らなくても成り立つようにした（将来、比較を外した版も作れる）',
+      'PHP の型宣言との違いである「型は実行時に消える」を、教材全体の軸として繰り返し扱う',
+      '答え合わせは実務と同じく、テストと型チェックを別のコマンドにした（途中は npm test、最後に npm run check）',
+      '本文に載せる実行結果とエラーの文言は、実際に実行して得たものだけにする',
+      '受講者には作成用のリポジトリではなく、書き出した配布用のリポジトリを渡す',
+    ],
     role: [
       '読者像と章の方針を決めた（例: 「全体を通してシンプルに書く」「PHPのコラムは1か月学んだ人に分かる内容だけにする」）',
     ],
@@ -473,6 +488,7 @@ export const works: Work[] = [
     title: 'Laravel 13 ハンズオン連載',
     subtitle: 'PHP経験者向けの連載教材',
     tier: 'listed',
+    thumb: 'works/laravel-handson/thumb.webp',
     tagline:
       'PHP経験者が、1つのタスク管理アプリを育てながら Laravel を学ぶ連載教材（全40回ほど）。',
     summary: [
@@ -508,6 +524,7 @@ export const works: Work[] = [
     title: '宵語り',
     subtitle: 'yoigatari',
     tier: 'introOnly',
+    thumb: 'works/yoigatari/thumb.webp',
     tagline: '夏の宵を舞台に、3Dの人型モデルを影絵として描くビジュアルノベル。',
     summary: [
       '背景は夏宵の Canvas 2D エンジンを広げたものです。立ち絵は VRM モデルを three.js で影絵として描き、向いている側の相手の顔を見る視線、花火の光が当たる側だけ光る縁、コードで作った浴衣・帯・下駄などを付けました。',
@@ -538,6 +555,7 @@ export const works: Work[] = [
     title: 'FxSim',
     subtitle: 'FX の値動きリプレイと練習',
     tier: 'introOnly',
+    thumb: 'works/fxsim/thumb.webp',
     tagline:
       'FX の過去の実ティックを「未来を見ずに」再生し、裁量トレードの練習と手法の検証をする自分用アプリ。',
     summary: [
@@ -588,6 +606,7 @@ export const works: Work[] = [
     title: 'DSStudy',
     subtitle: 'データサイエンスの数学を学ぶ PWA',
     tier: 'introOnly',
+    thumb: 'works/dsstudy/thumb.webp',
     tagline:
       '実務の手法（A/Bテスト、回帰、主成分分析など）から逆引きで数学を学び、統計検定準1級の範囲に紐づけて進捗を見る学習アプリ。',
     summary: [
@@ -649,6 +668,7 @@ export const works: Work[] = [
     title: '採掘ガチャ',
     subtitle: 'ore-gacha',
     tier: 'introOnly',
+    thumb: 'works/ore-gacha/thumb.webp',
     tagline: '坑道を掘って鉱石を集め、鍛冶炉で装備を鍛えるドット絵の採掘ゲーム。',
     summary: [
       '画像・音声ファイルを使わず、ドット絵はプログラムで生成し、効果音は Web Audio で合成しました。ゲームロジックは React に依存しない reducer にまとめ、自動プレイでバランスを確かめています。',

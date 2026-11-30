@@ -120,7 +120,12 @@ main:focus {
   gap: 1rem;
   padding: 1.4rem var(--gutter) 2.4rem;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(9, 13, 28, 0.88) 30%, rgba(9, 13, 28, 0));
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 13, 28, 0.97) 0%,
+    rgba(9, 13, 28, 0.92) 55%,
+    rgba(9, 13, 28, 0)
+  );
 }
 
 .site-header a {
@@ -323,6 +328,20 @@ main:focus {
   flex-direction: column;
   gap: 2rem;
   min-width: 0;
+  /* 背景の雪と景色の上でも文字が読めるように、すりガラスの帯を敷く */
+  padding: clamp(1.4rem, 3.4vw, 2.8rem);
+  background: linear-gradient(180deg, rgba(11, 16, 34, 0.8), rgba(11, 16, 34, 0.74));
+  border: 1px solid rgba(233, 237, 245, 0.07);
+  border-radius: 3px;
+  box-shadow: 0 1.5rem 4rem rgba(3, 6, 16, 0.35);
+  -webkit-backdrop-filter: blur(10px) saturate(0.85);
+  backdrop-filter: blur(10px) saturate(0.85);
+}
+
+.label {
+  text-shadow:
+    0 0 0.6rem rgba(6, 9, 20, 0.9),
+    0 0 1.6rem rgba(6, 9, 20, 0.7);
 }
 
 .label {
@@ -461,10 +480,10 @@ main:focus {
 .work {
   position: relative;
   display: grid;
-  grid-template-columns: 2.6rem 1fr auto;
-  gap: 1.2rem;
-  align-items: baseline;
-  padding: 1.8rem 0;
+  grid-template-columns: 2.2rem clamp(8rem, 26%, 11.5rem) minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+  padding: 1.6rem 0;
   text-decoration: none;
   color: inherit;
 }
@@ -488,8 +507,50 @@ main:focus {
 }
 
 .work__num {
+  padding-top: 0.2rem;
   font-size: var(--fs-sm);
   color: var(--akari);
+}
+
+.work__thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #0e1428;
+}
+
+.work__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.82;
+  transition:
+    opacity 0.8s var(--ease),
+    transform 1.6s var(--ease);
+}
+
+.work:hover .work__thumb img,
+.work:focus-visible .work__thumb img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.work__thumb--blank {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(215, 185, 138, 0.12), transparent 65%), #0e1428;
+}
+
+.work__thumb--blank span {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 2.2rem;
+  color: var(--akari);
+  opacity: 0.7;
 }
 
 .work__main {
@@ -516,12 +577,10 @@ main:focus {
 }
 
 .work__meta {
-  max-width: 11rem;
   font-family: var(--font-latin);
   font-size: var(--fs-xs);
   line-height: 1.8;
   letter-spacing: 0.12em;
-  text-align: right;
   color: var(--yuki-faint);
 }
 
@@ -930,13 +989,16 @@ td {
   .chapter--tight {
     padding-top: 2vh;
   }
-  .work {
-    grid-template-columns: 1.8rem 1fr;
+  .chapter__body {
+    padding: 1.3rem 1.1rem;
   }
-  .work__meta {
+  .work {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    gap: 0.9rem 0.8rem;
+  }
+  .work__thumb,
+  .work__main {
     grid-column: 2;
-    max-width: none;
-    text-align: left;
   }
 }
 

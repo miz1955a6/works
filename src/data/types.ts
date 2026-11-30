@@ -48,6 +48,8 @@ export interface Work {
   tech: string[]
   /** 公開URL・リポジトリなど。ここに入れたものだけがページに出る */
   links?: Link[]
+  /** 目録に出すサムネイル（public/ からの相対パス、16:10）。無ければ題名の頭文字を出す */
+  thumb?: string
   /** 画面。空なら公開版では枠を出さない */
   media?: Media[]
   /** 設計で決めたこと */
