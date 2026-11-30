@@ -6,7 +6,7 @@ import { useReveal } from '../hooks/useReveal'
 import { paths } from '../lib/paths'
 import { pageTitle } from '../lib/title'
 
-const CHAPTERS = ['其の一', '其の二', '其の三'] as const
+const CHAPTERS = ['其の一', '其の二'] as const
 
 export function HomePage() {
   const ref = useReveal<HTMLDivElement>()
@@ -56,7 +56,7 @@ export function HomePage() {
       ))}
 
       <section className="chapter chapter--last" aria-labelledby="process-title">
-        <SectionLabel num="其の四" title="作り方" en="process" id="process-title" />
+        <SectionLabel num="其の三" title="作り方" en="process" id="process-title" />
         <div className="chapter__body">
           <p className="lead" data-reveal>
             決めてから任せ、

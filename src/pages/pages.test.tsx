@@ -14,7 +14,7 @@ describe('トップ', () => {
       'href',
       '/projects/punchlog',
     )
-    const total = ['主な作品', 'そのほかの作品', '覚え書き']
+    const total = ['主な作品', 'そのほかの作品']
       .map((name) => within(screen.getByRole('region', { name })).getAllByRole('listitem').length)
       .reduce((a, b) => a + b, 0)
     expect(total).toBe(works.length)
@@ -46,7 +46,7 @@ describe('作品の目録', () => {
     renderAt('/projects')
     expect(await screen.findByRole('heading', { level: 1, name: '作品' })).toBeInTheDocument()
     expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(works.length)
-    for (const name of ['主な作品', 'そのほかの作品', '覚え書き']) {
+    for (const name of ['主な作品', 'そのほかの作品']) {
       expect(screen.getByRole('heading', { level: 2, name: new RegExp(name) })).toBeInTheDocument()
     }
   })

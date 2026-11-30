@@ -89,4 +89,19 @@ describe('作品データ', () => {
       if (w.tier === 'featured') expect(w.thumb, w.slug).toBeDefined()
     }
   })
+
+  it('そのほかの作品は、見どころの多い順に並ぶ', () => {
+    expect(works.filter((w) => w.tier === 'listed').map((w) => w.slug)).toEqual([
+      'code-analyser',
+      'book-management-system',
+      'fxsim',
+      'laravel-handson',
+      'natsu-yoi',
+      'kotodama-tower',
+      'dsstudy',
+      'yoigatari',
+      'ore-gacha',
+      'gemlith',
+    ])
+  })
 })

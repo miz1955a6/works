@@ -1,5 +1,5 @@
 /** 作品の区分。並び順もこの順にする。 */
-export const TIERS = ['featured', 'listed', 'introOnly'] as const
+export const TIERS = ['featured', 'listed'] as const
 export type Tier = (typeof TIERS)[number]
 
 export const TIER_LABELS: Record<Tier, { title: string; en: string; description: string }> = {
@@ -11,12 +11,7 @@ export const TIER_LABELS: Record<Tier, { title: string; en: string; description:
   listed: {
     title: 'そのほかの作品',
     en: 'other works',
-    description: '小さな作品やツール、教材です。',
-  },
-  introOnly: {
-    title: '覚え書き',
-    en: 'notes',
-    description: 'コードは公開せず、内容と考え方だけを紹介しています。',
+    description: 'アプリ・ゲーム・教材などです。見どころの多いものから順に並べています。',
   },
 }
 

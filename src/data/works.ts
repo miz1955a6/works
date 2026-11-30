@@ -253,6 +253,57 @@ export const works: Work[] = [
     sources: ['ADR 19本', '開発の振り返り記録'],
   },
   {
+    slug: 'ts-lecture',
+    title: 'TypeScript 入門',
+    subtitle: 'PHP経験者向けの自習教材',
+    tier: 'featured',
+    thumb: 'works/ts-lecture/thumb.webp',
+    tagline: 'PHP を学んだ人が、講師なしで TypeScript のコードを読めるようになるための教材。',
+    summary: [
+      '基礎編・本編・実践編・React 編の構成で、各章を「説明 → 動く例 → 予測 → 確かめる → 少し直す → 書く」の順に進めます。演習はテストと型チェックで自分で答え合わせできます。HTML 版も生成します。',
+    ],
+    tech: ['TypeScript', 'Node.js（node --test）', 'Vite', 'React', 'oxlint'],
+    decisions: [
+      '本編は要点とコード例に絞り、網羅はしない。詳しい解説は JavaScript Primer とサバイバルTypeScript の該当ページへ案内する',
+      'PHP との比較は「PHPでは」のコラムにだけ書き、本文は PHP を知らなくても成り立つようにした（将来、比較を外した版も作れる）',
+      'PHP の型宣言との違いである「型は実行時に消える」を、教材全体の軸として繰り返し扱う',
+      '答え合わせは実務と同じく、テストと型チェックを別のコマンドにした（途中は npm test、最後に npm run check）',
+      '本文に載せる実行結果とエラーの文言は、実際に実行して得たものだけにする',
+      '受講者には作成用のリポジトリではなく、書き出した配布用のリポジトリを渡す',
+    ],
+    role: [
+      '読者像と章の方針を決めた（例: 「全体を通してシンプルに書く」「PHPのコラムは1か月学んだ人に分かる内容だけにする」）',
+    ],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/ts-lecture/top.webp',
+        alt: '教材サイトのトップ。左に章の一覧',
+        caption: '教材サイト',
+      },
+      {
+        kind: 'image',
+        src: 'works/ts-lecture/chapter.webp',
+        alt: '本編 第2章 型の基本のページ。コード例と型の表',
+        caption: '本編 第2章',
+      },
+    ],
+    ai: {
+      tools: ['Claude Code'],
+      description: [
+        '執筆を任せるときは毎回 CLAUDE.md を読ませ、研修生役には設計文書を読ませないようにしました。',
+      ],
+    },
+    quality: [
+      'npm run verify で、本文のコード例の実行結果・型エラーの文言・解答例の合格・章をまたぐ参照を機械で照合',
+      'AIに「研修生役」を演じさせて教材だけで解かせ、食い違い・詰まりを章ごとに数えた。食い違い0・詰まり0が2回続いたら、その章の検証を終える',
+      '研修生役では代わりにならない「実物の道具の表示・見た目・読む負担」は、人が1章15分で点検',
+    ],
+    fixes: [
+      '研修生役のテストで、章の冒頭の要点に答えを書くと予測問題が成り立たないと分かり、執筆ルールを改めた',
+    ],
+  },
+  {
     slug: 'code-analyser',
     title: 'CodeAnalyser',
     subtitle: 'Laravel のコード読解を助けるツール',
@@ -305,6 +356,127 @@ export const works: Work[] = [
     },
     quality: ['テスト 約275件', 'Docker 上の E2E', 'ステップごとの実装・検証記録'],
     sources: ['docs/initial-requirements.md', 'docs/step-*.md'],
+  },
+  {
+    slug: 'book-management-system',
+    title: '図書管理システム',
+    subtitle: 'book-management-system',
+    tier: 'listed',
+    tagline: '小さな図書室の運用を想定し、本番運用の手順まで整えた図書管理アプリ。',
+    summary: [
+      '管理者向けに利用者の発行と停止、蔵書と現物の登録、CSV一括登録、ISBNからの書誌取得、貸出・返却・紛失の訂正を実装しました。利用者は蔵書検索と自分の貸出を確認できます。貸出ルール（1人5冊・14日・期限超過中は停止）を持ちます。',
+      'バックアップと復元、障害からの回復、切り戻し、容量の計測、運用者の訓練環境まで、検証手順を文書と専用の Docker 構成で用意しました。',
+    ],
+    tech: [
+      'Laravel',
+      'Inertia',
+      'React',
+      'TypeScript',
+      'PostgreSQL 17',
+      'Docker Compose',
+      'PHPStan',
+      'Playwright',
+      'AWS（デプロイ設計とコスト見積もり）',
+    ],
+    role: [
+      '「第1段階は機能を優先し、網羅的なテストと CI は第2段階に分ける」「権限・貸出ルール・DB制約は第1段階から」という進め方を決めた',
+      'バックアップ管理の初版の範囲など、運用の判断をした',
+    ],
+    ai: {
+      tools: ['Codex'],
+      description: [
+        'AGENTS.md で運用しました。工程ごとに差分を確認・検証してからコミットし、毎回ロードマップの進捗と検証結果を更新させました。',
+        '報告には「変更内容・実施した検証・未確認事項・コミットID」を必ず含めさせています。',
+      ],
+    },
+    quality: ['テスト 約120件（PHP）+ Playwright', '段階ごとの検証記録'],
+  },
+  {
+    slug: 'fxsim',
+    title: 'FxSim',
+    subtitle: 'FX の値動きリプレイと練習',
+    tier: 'listed',
+    thumb: 'works/fxsim/thumb.webp',
+    tagline:
+      'FX の過去の実ティックを「未来を見ずに」再生し、裁量トレードの練習と手法の検証をする自分用アプリ。',
+    summary: [
+      '過去の値動きを1ティックずつ再生し、その時点までの情報だけで売買を判断する練習ができます。',
+    ],
+    tech: [
+      'TypeScript（strict）',
+      'React',
+      'Vite',
+      'Web Worker',
+      'IndexedDB',
+      'lightweight-charts',
+      'Vitest',
+      'Playwright',
+      'Stryker',
+    ],
+    decisions: [
+      '未来の値が漏れないことを、注意ではなくエンジンの API の形で守った。now より後を返す関数を作らず、UI がデータ層を読めないことをアーキテクチャテストで止める（ADR-0005）',
+      '価格は整数、時刻は UTC で扱う（ADR-0010）。セッションはイベント列で保存する（ADR-0009）',
+      '純粋なエンジン / Worker / UI の3層に分けた（ADR-0012）',
+    ],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/fxsim/replay.mp4',
+        alt: '過去の値動きを早送りで再生し、買い注文を入れる様子',
+        caption: 'リプレイと注文（テスト用の合成データ）',
+      },
+      {
+        kind: 'image',
+        src: 'works/fxsim/replay.webp',
+        alt: 'チャートと注文パネルのリプレイ画面',
+        caption: 'リプレイ画面',
+      },
+    ],
+    ai: {
+      tools: ['Claude Code'],
+      description: ['CLAUDE.md とレビュー用サブエージェントで運用しました。'],
+    },
+    quality: [
+      'テスト 約900件（数えた概数）',
+      '変異テスト（Stryker）',
+      'アクセシビリティ検査（axe）',
+    ],
+  },
+  {
+    slug: 'laravel-handson',
+    title: 'Laravel 13 ハンズオン連載',
+    subtitle: 'PHP経験者向けの連載教材',
+    tier: 'listed',
+    thumb: 'works/laravel-handson/thumb.webp',
+    tagline:
+      'PHP経験者が、1つのタスク管理アプリを育てながら Laravel を学ぶ連載教材（全40回ほど）。',
+    summary: [
+      '基礎編（作る）→ 発展編（テストを安全網に育てる）→ 実務力編（他人のコード・負荷・セキュリティ）→ フロントエンド編（React + Inertia）の構成です。Docker（nginx + PHP-FPM + MySQL）を前提にしています。',
+    ],
+    tech: ['Laravel 13', 'PHP', 'MySQL', 'Docker', 'React', 'Inertia'],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/laravel-handson/tasks.webp',
+        alt: '教材で作るタスク管理アプリの一覧画面',
+        caption: '教材で作るアプリ（ダミーデータ）',
+      },
+      {
+        kind: 'image',
+        src: 'works/laravel-handson/validation.webp',
+        alt: 'タスク作成フォームで入力エラーが出た画面',
+        caption: '入力の検証',
+      },
+    ],
+    ai: {
+      tools: ['Claude Code'],
+      description: [
+        '教材のコードを実際に動かして検証したうえで、事前知識のない「白紙エージェント」に教材だけで進めさせ、記述と結果が一致するかを確かめました。',
+      ],
+    },
+    quality: [
+      '白紙エージェントによる検証で、TypeScript 編は29項目中27項目が一発で一致。フロントエンド編は35項目中2項目の相違を修正',
+    ],
   },
   {
     slug: 'natsu-yoi',
@@ -399,213 +571,10 @@ export const works: Work[] = [
     sources: ['docs/design-history.md'],
   },
   {
-    slug: 'book-management-system',
-    title: '図書管理システム',
-    subtitle: 'book-management-system',
-    tier: 'listed',
-    tagline: '小さな図書室の運用を想定し、本番運用の手順まで整えた図書管理アプリ。',
-    summary: [
-      '管理者向けに利用者の発行と停止、蔵書と現物の登録、CSV一括登録、ISBNからの書誌取得、貸出・返却・紛失の訂正を実装しました。利用者は蔵書検索と自分の貸出を確認できます。貸出ルール（1人5冊・14日・期限超過中は停止）を持ちます。',
-      'バックアップと復元、障害からの回復、切り戻し、容量の計測、運用者の訓練環境まで、検証手順を文書と専用の Docker 構成で用意しました。',
-    ],
-    tech: [
-      'Laravel',
-      'Inertia',
-      'React',
-      'TypeScript',
-      'PostgreSQL 17',
-      'Docker Compose',
-      'PHPStan',
-      'Playwright',
-      'AWS（デプロイ設計とコスト見積もり）',
-    ],
-    role: [
-      '「第1段階は機能を優先し、網羅的なテストと CI は第2段階に分ける」「権限・貸出ルール・DB制約は第1段階から」という進め方を決めた',
-      'バックアップ管理の初版の範囲など、運用の判断をした',
-    ],
-    ai: {
-      tools: ['Codex'],
-      description: [
-        'AGENTS.md で運用しました。工程ごとに差分を確認・検証してからコミットし、毎回ロードマップの進捗と検証結果を更新させました。',
-        '報告には「変更内容・実施した検証・未確認事項・コミットID」を必ず含めさせています。',
-      ],
-    },
-    quality: ['テスト 約120件（PHP）+ Playwright', '段階ごとの検証記録'],
-  },
-  {
-    slug: 'ts-lecture',
-    title: 'TypeScript 入門',
-    subtitle: 'PHP経験者向けの自習教材',
-    tier: 'featured',
-    thumb: 'works/ts-lecture/thumb.webp',
-    tagline: 'PHP を学んだ人が、講師なしで TypeScript のコードを読めるようになるための教材。',
-    summary: [
-      '基礎編・本編・実践編・React 編の構成で、各章を「説明 → 動く例 → 予測 → 確かめる → 少し直す → 書く」の順に進めます。演習はテストと型チェックで自分で答え合わせできます。HTML 版も生成します。',
-    ],
-    tech: ['TypeScript', 'Node.js（node --test）', 'Vite', 'React', 'oxlint'],
-    decisions: [
-      '本編は要点とコード例に絞り、網羅はしない。詳しい解説は JavaScript Primer とサバイバルTypeScript の該当ページへ案内する',
-      'PHP との比較は「PHPでは」のコラムにだけ書き、本文は PHP を知らなくても成り立つようにした（将来、比較を外した版も作れる）',
-      'PHP の型宣言との違いである「型は実行時に消える」を、教材全体の軸として繰り返し扱う',
-      '答え合わせは実務と同じく、テストと型チェックを別のコマンドにした（途中は npm test、最後に npm run check）',
-      '本文に載せる実行結果とエラーの文言は、実際に実行して得たものだけにする',
-      '受講者には作成用のリポジトリではなく、書き出した配布用のリポジトリを渡す',
-    ],
-    role: [
-      '読者像と章の方針を決めた（例: 「全体を通してシンプルに書く」「PHPのコラムは1か月学んだ人に分かる内容だけにする」）',
-    ],
-    media: [
-      {
-        kind: 'image',
-        src: 'works/ts-lecture/top.webp',
-        alt: '教材サイトのトップ。左に章の一覧',
-        caption: '教材サイト',
-      },
-      {
-        kind: 'image',
-        src: 'works/ts-lecture/chapter.webp',
-        alt: '本編 第2章 型の基本のページ。コード例と型の表',
-        caption: '本編 第2章',
-      },
-    ],
-    ai: {
-      tools: ['Claude Code'],
-      description: [
-        '執筆を任せるときは毎回 CLAUDE.md を読ませ、研修生役には設計文書を読ませないようにしました。',
-      ],
-    },
-    quality: [
-      'npm run verify で、本文のコード例の実行結果・型エラーの文言・解答例の合格・章をまたぐ参照を機械で照合',
-      'AIに「研修生役」を演じさせて教材だけで解かせ、食い違い・詰まりを章ごとに数えた。食い違い0・詰まり0が2回続いたら、その章の検証を終える',
-      '研修生役では代わりにならない「実物の道具の表示・見た目・読む負担」は、人が1章15分で点検',
-    ],
-    fixes: [
-      '研修生役のテストで、章の冒頭の要点に答えを書くと予測問題が成り立たないと分かり、執筆ルールを改めた',
-    ],
-  },
-  {
-    slug: 'laravel-handson',
-    title: 'Laravel 13 ハンズオン連載',
-    subtitle: 'PHP経験者向けの連載教材',
-    tier: 'listed',
-    thumb: 'works/laravel-handson/thumb.webp',
-    tagline:
-      'PHP経験者が、1つのタスク管理アプリを育てながら Laravel を学ぶ連載教材（全40回ほど）。',
-    summary: [
-      '基礎編（作る）→ 発展編（テストを安全網に育てる）→ 実務力編（他人のコード・負荷・セキュリティ）→ フロントエンド編（React + Inertia）の構成です。Docker（nginx + PHP-FPM + MySQL）を前提にしています。',
-    ],
-    tech: ['Laravel 13', 'PHP', 'MySQL', 'Docker', 'React', 'Inertia'],
-    media: [
-      {
-        kind: 'image',
-        src: 'works/laravel-handson/tasks.webp',
-        alt: '教材で作るタスク管理アプリの一覧画面',
-        caption: '教材で作るアプリ（ダミーデータ）',
-      },
-      {
-        kind: 'image',
-        src: 'works/laravel-handson/validation.webp',
-        alt: 'タスク作成フォームで入力エラーが出た画面',
-        caption: '入力の検証',
-      },
-    ],
-    ai: {
-      tools: ['Claude Code'],
-      description: [
-        '教材のコードを実際に動かして検証したうえで、事前知識のない「白紙エージェント」に教材だけで進めさせ、記述と結果が一致するかを確かめました。',
-      ],
-    },
-    quality: [
-      '白紙エージェントによる検証で、TypeScript 編は29項目中27項目が一発で一致。フロントエンド編は35項目中2項目の相違を修正',
-    ],
-  },
-  {
-    slug: 'yoigatari',
-    title: '宵語り',
-    subtitle: 'yoigatari',
-    tier: 'introOnly',
-    thumb: 'works/yoigatari/thumb.webp',
-    tagline: '夏の宵を舞台に、3Dの人型モデルを影絵として描くビジュアルノベル。',
-    summary: [
-      '背景は夏宵の Canvas 2D エンジンを広げたものです。立ち絵は VRM モデルを three.js で影絵として描き、向いている側の相手の顔を見る視線、花火の光が当たる側だけ光る縁、コードで作った浴衣・帯・下駄などを付けました。',
-      'モデルは VRoid Hub の公開モデルを条件に従って使い、クレジットを記載しています。',
-    ],
-    tech: ['React 19', 'TypeScript', 'three.js', '@pixiv/three-vrm', 'Canvas 2D'],
-    media: [
-      {
-        kind: 'image',
-        src: 'works/yoigatari/title.webp',
-        alt: '縁側から花火を眺めるタイトル画面',
-        caption: 'タイトル',
-      },
-      {
-        kind: 'image',
-        src: 'works/yoigatari/scene.webp',
-        alt: '縁側の人物と、会話の選択肢',
-        caption: '選択肢',
-      },
-    ],
-    ai: {
-      tools: ['Claude Code'],
-      description: ['全コミットを Claude Code と共同で作成しました。'],
-    },
-  },
-  {
-    slug: 'fxsim',
-    title: 'FxSim',
-    subtitle: 'FX の値動きリプレイと練習',
-    tier: 'introOnly',
-    thumb: 'works/fxsim/thumb.webp',
-    tagline:
-      'FX の過去の実ティックを「未来を見ずに」再生し、裁量トレードの練習と手法の検証をする自分用アプリ。',
-    summary: [
-      '過去の値動きを1ティックずつ再生し、その時点までの情報だけで売買を判断する練習ができます。',
-    ],
-    tech: [
-      'TypeScript（strict）',
-      'React',
-      'Vite',
-      'Web Worker',
-      'IndexedDB',
-      'lightweight-charts',
-      'Vitest',
-      'Playwright',
-      'Stryker',
-    ],
-    decisions: [
-      '未来の値が漏れないことを、注意ではなくエンジンの API の形で守った。now より後を返す関数を作らず、UI がデータ層を読めないことをアーキテクチャテストで止める（ADR-0005）',
-      '価格は整数、時刻は UTC で扱う（ADR-0010）。セッションはイベント列で保存する（ADR-0009）',
-      '純粋なエンジン / Worker / UI の3層に分けた（ADR-0012）',
-    ],
-    media: [
-      {
-        kind: 'video',
-        src: 'works/fxsim/replay.mp4',
-        alt: '過去の値動きを早送りで再生し、買い注文を入れる様子',
-        caption: 'リプレイと注文（テスト用の合成データ）',
-      },
-      {
-        kind: 'image',
-        src: 'works/fxsim/replay.webp',
-        alt: 'チャートと注文パネルのリプレイ画面',
-        caption: 'リプレイ画面',
-      },
-    ],
-    ai: {
-      tools: ['Claude Code'],
-      description: ['CLAUDE.md とレビュー用サブエージェントで運用しました。'],
-    },
-    quality: [
-      'テスト 約900件（数えた概数）',
-      '変異テスト（Stryker）',
-      'アクセシビリティ検査（axe）',
-    ],
-  },
-  {
     slug: 'dsstudy',
     title: 'DSStudy',
     subtitle: 'データサイエンスの数学を学ぶ PWA',
-    tier: 'introOnly',
+    tier: 'listed',
     thumb: 'works/dsstudy/thumb.webp',
     tagline:
       '実務の手法（A/Bテスト、回帰、主成分分析など）から逆引きで数学を学び、統計検定準1級の範囲に紐づけて進捗を見る学習アプリ。',
@@ -664,10 +633,41 @@ export const works: Work[] = [
     sources: ['開発の振り返り記録'],
   },
   {
+    slug: 'yoigatari',
+    title: '宵語り',
+    subtitle: 'yoigatari',
+    tier: 'listed',
+    thumb: 'works/yoigatari/thumb.webp',
+    tagline: '夏の宵を舞台に、3Dの人型モデルを影絵として描くビジュアルノベル。',
+    summary: [
+      '背景は夏宵の Canvas 2D エンジンを広げたものです。立ち絵は VRM モデルを three.js で影絵として描き、向いている側の相手の顔を見る視線、花火の光が当たる側だけ光る縁、コードで作った浴衣・帯・下駄などを付けました。',
+      'モデルは VRoid Hub の公開モデルを条件に従って使い、クレジットを記載しています。',
+    ],
+    tech: ['React 19', 'TypeScript', 'three.js', '@pixiv/three-vrm', 'Canvas 2D'],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/yoigatari/title.webp',
+        alt: '縁側から花火を眺めるタイトル画面',
+        caption: 'タイトル',
+      },
+      {
+        kind: 'image',
+        src: 'works/yoigatari/scene.webp',
+        alt: '縁側の人物と、会話の選択肢',
+        caption: '選択肢',
+      },
+    ],
+    ai: {
+      tools: ['Claude Code'],
+      description: ['全コミットを Claude Code と共同で作成しました。'],
+    },
+  },
+  {
     slug: 'ore-gacha',
     title: '採掘ガチャ',
     subtitle: 'ore-gacha',
-    tier: 'introOnly',
+    tier: 'listed',
     thumb: 'works/ore-gacha/thumb.webp',
     tagline: '坑道を掘って鉱石を集め、鍛冶炉で装備を鍛えるドット絵の採掘ゲーム。',
     summary: [
@@ -703,7 +703,7 @@ export const works: Work[] = [
   {
     slug: 'gemlith',
     title: 'Gemlith',
-    tier: 'introOnly',
+    tier: 'listed',
     tagline: '共通の基盤と独立した商品をつなぐ構成を試す、事業構想の開発骨格。',
     summary: [
       '共通 Platform と商品の接続と、ブラウザで完結する無料ツールをローカルで実装・検証しました。課金と公開は未実装です。',
