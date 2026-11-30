@@ -24,7 +24,11 @@ describe('MediaGallery', () => {
       />,
     )
     expect(screen.getByRole('img', { name: '画面A' })).toHaveAttribute('src', '/works/x/a.webp')
-    expect(screen.getByLabelText('動画B').tagName).toBe('VIDEO')
+    const video = screen.getByLabelText('動画B')
+    expect(video.tagName).toBe('VIDEO')
+    // 操作の動画は音なしで繰り返す
+    expect(video).toHaveProperty('muted', true)
+    expect(video).toHaveAttribute('loop')
     expect(screen.getByText('A')).toBeInTheDocument()
   })
 })

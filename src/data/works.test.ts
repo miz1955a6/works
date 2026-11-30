@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { findWork, groupedWorks, neighbors, TIERS, works } from '.'
 
+// public/ に置いたファイルの一覧（中身は読み込まない）
+const publicFiles = new Set(Object.keys(import.meta.glob('/public/works/**/*')))
+
 describe('作品データ', () => {
   it('slug が重複せず、URL に使える形になっている', () => {
     const slugs = works.map((w) => w.slug)
@@ -69,5 +72,14 @@ describe('作品データ', () => {
     const last = groupedWorks().at(-1)?.works.at(-1)
     expect(last && neighbors(last.slug).next).toBeUndefined()
     expect(neighbors('nope')).toEqual({})
+  })
+
+  it('画面の画像・動画のファイルが public/ にあり、説明文が付いている', () => {
+    for (const w of works)
+      for (const m of w.media ?? []) {
+        expect(publicFiles.has(`/public/${m.src}`), m.src).toBe(true)
+        expect(m.src.startsWith(`works/${w.slug}/`), m.src).toBe(true)
+        expect(m.alt.length).toBeGreaterThan(4)
+      }
   })
 })

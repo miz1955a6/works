@@ -69,12 +69,21 @@ describe('作品ページ', () => {
     expect(headings).toEqual([
       '概要',
       '使った技術',
+      '設計図',
       '設計で決めたこと',
       '自分の役割',
       '作り方',
       '品質の確かめ方',
       '確かめて直したこと',
     ])
+  })
+
+  it('設計図を、中身を読める SVG として出す', async () => {
+    renderAt('/projects/punchlog')
+    const fig = await screen.findByRole('img', { name: /^構成図:/ })
+    expect(fig.tagName.toLowerCase()).toBe('svg')
+    expect(fig).toHaveAccessibleName(/PostgreSQL/)
+    expect(screen.getByRole('img', { name: /^業務の流れ:/ })).toBeInTheDocument()
   })
 
   it('未完成の作品は現状を示す', async () => {

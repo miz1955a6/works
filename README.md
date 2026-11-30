@@ -51,6 +51,14 @@ media: [
 
 画面が無い作品は、`npm run dev` のときだけ差し込み先の枠が出ます（公開版には出ません）。
 
+- 最初の1つが大きく表示されます。操作の動画（mp4）を先頭に置くと、音なしで繰り返し再生されます（「視差効果を減らす」設定の人には止めて操作ボタンを出します）
+- 撮影はダミーデータ・サンプルデータだけで行います。実データ・社名・API キー・個人情報が映らないようにしてください
+- テストが、`media` のファイルが `public/` に実在するかを確かめます
+
+### 設計図を足す・直す
+
+`src/data/diagrams.ts` に作品の slug ごとに書きます。`layers`（構成図。上から下へ段を積む）と `flow`（流れ。左から右へ矢印でつなぐ）の2種類で、配置は `src/lib/diagram.ts` が画面の幅に合わせて計算し、`src/components/DiagramFigure.tsx` が SVG で描きます。
+
 ## 公開（GitHub Pages）
 
 1. GitHub のリポジトリで **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする

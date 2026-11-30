@@ -44,6 +44,32 @@ export const works: Work[] = [
       'main への直接 push、履歴の書き換え、データの破棄は、必ず自分が確認する',
       '実装の1周ごとに報告を受け、次へ進めるかを指示する',
     ],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/punchlog/dashboard.webp',
+        alt: '打刻画面。勤務中の表示と、休憩開始・退勤のボタン',
+        caption: '打刻（デモ用の架空の社員）',
+      },
+      {
+        kind: 'image',
+        src: 'works/punchlog/approvals.webp',
+        alt: '承認待ちの修正申請。変更前と変更後の打刻を並べて表示',
+        caption: '修正申請の承認',
+      },
+      {
+        kind: 'image',
+        src: 'works/punchlog/closings.webp',
+        alt: '月次締めの画面。未承認の申請や退勤打刻の無い勤務を警告',
+        caption: '月次締め',
+      },
+      {
+        kind: 'image',
+        src: 'works/punchlog/mobile.webp',
+        alt: 'スマホ幅の打刻画面',
+        caption: 'スマホ',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: [
@@ -178,6 +204,32 @@ export const works: Work[] = [
       'マージの承認',
       'iPhone 実機での確認と、UI の具体的な変更指示',
     ],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/picture-editor/editing.mp4',
+        alt: 'サンプル画像に色調整と文字を加える操作',
+        caption: '操作の様子（サンプル画像）',
+      },
+      {
+        kind: 'image',
+        src: 'works/picture-editor/editor.webp',
+        alt: '編集画面。中央に画像、右に調整の項目',
+        caption: '編集画面',
+      },
+      {
+        kind: 'image',
+        src: 'works/picture-editor/export.webp',
+        alt: '書き出し画面。形式と大きさを選ぶ',
+        caption: '書き出し',
+      },
+      {
+        kind: 'image',
+        src: 'works/picture-editor/mobile.webp',
+        alt: 'スマホ幅の編集画面',
+        caption: 'スマホ',
+      },
+    ],
     ai: {
       tools: ['Codex'],
       description: [
@@ -225,6 +277,20 @@ export const works: Work[] = [
       '要件として「APIキーによる直接接続とローカルLLMは採用しない」「AIなしの基本機能を維持する」「コードの自動修正はしない」を決めた',
       'AIに渡す資料は、利用者が確認して選んだ範囲だけにする、という送信範囲の方針を決めた',
     ],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/code-analyser/workspace.webp',
+        alt: '読解ワークスペース。カタログ、関係図、根拠のコードを並べた画面',
+        caption: '読解ワークスペース（検証用のサンプルアプリを解析）',
+      },
+      {
+        kind: 'image',
+        src: 'works/code-analyser/learning.webp',
+        alt: '読解ガイド。問いに対して段階的なヒントを開き、答えを書く画面',
+        caption: '読解ガイド',
+      },
+    ],
     ai: {
       tools: ['Codex'],
       description: [
@@ -254,6 +320,26 @@ export const works: Work[] = [
       'Canvas 2D（React に依存しない自作エンジン）',
       'TanStack Query / Table',
     ],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/natsu-yoi/scroll.mp4',
+        alt: '花火の上がる夜の湖から、作品の一覧へ下りていく様子',
+        caption: 'スクロールの様子',
+      },
+      {
+        kind: 'image',
+        src: 'works/natsu-yoi/hero.webp',
+        alt: '夜の湖に花火が上がるトップ画面',
+        caption: 'トップ',
+      },
+      {
+        kind: 'image',
+        src: 'works/natsu-yoi/works.webp',
+        alt: '祭の夜店を背景にした作品一覧',
+        caption: '作品の章（掲載作品は架空）',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: [
@@ -276,6 +362,26 @@ export const works: Work[] = [
       '速く打つ人ほど「拍を待つ」が得になる逆転を見つけ、速度（SPEED）とリズム（JUST）の評価を分けた',
       '短い時間で遊べて苦手な階を練習できるよう、通しのランから「階を選ぶ」方式に切り替えた',
       '腕前の異なる4人のプレイヤーを模したシミュレーターで難易度を測り、上級者が序盤で詰まる設定は却下した',
+    ],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/kotodama-tower/battle.mp4',
+        alt: '表示された言葉をローマ字で打って敵を倒していく様子',
+        caption: '1階の戦闘',
+      },
+      {
+        kind: 'image',
+        src: 'works/kotodama-tower/title.webp',
+        alt: 'タイトル画面',
+        caption: 'タイトル',
+      },
+      {
+        kind: 'image',
+        src: 'works/kotodama-tower/battle.webp',
+        alt: '階を制圧した後の評価とアイテムの選択',
+        caption: '制圧後の報酬',
+      },
     ],
     ai: {
       tools: ['Claude Code'],
@@ -333,6 +439,20 @@ export const works: Work[] = [
     role: [
       '読者像と章の方針を決めた（例: 「全体を通してシンプルに書く」「PHPのコラムは1か月学んだ人に分かる内容だけにする」）',
     ],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/ts-lecture/top.webp',
+        alt: '教材サイトのトップ。左に章の一覧',
+        caption: '教材サイト',
+      },
+      {
+        kind: 'image',
+        src: 'works/ts-lecture/chapter.webp',
+        alt: '本編 第2章 型の基本のページ。コード例と型の表',
+        caption: '本編 第2章',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: [
@@ -359,6 +479,20 @@ export const works: Work[] = [
       '基礎編（作る）→ 発展編（テストを安全網に育てる）→ 実務力編（他人のコード・負荷・セキュリティ）→ フロントエンド編（React + Inertia）の構成です。Docker（nginx + PHP-FPM + MySQL）を前提にしています。',
     ],
     tech: ['Laravel 13', 'PHP', 'MySQL', 'Docker', 'React', 'Inertia'],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/laravel-handson/tasks.webp',
+        alt: '教材で作るタスク管理アプリの一覧画面',
+        caption: '教材で作るアプリ（ダミーデータ）',
+      },
+      {
+        kind: 'image',
+        src: 'works/laravel-handson/validation.webp',
+        alt: 'タスク作成フォームで入力エラーが出た画面',
+        caption: '入力の検証',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: [
@@ -380,6 +514,20 @@ export const works: Work[] = [
       'モデルは VRoid Hub の公開モデルを条件に従って使い、クレジットを記載しています。',
     ],
     tech: ['React 19', 'TypeScript', 'three.js', '@pixiv/three-vrm', 'Canvas 2D'],
+    media: [
+      {
+        kind: 'image',
+        src: 'works/yoigatari/title.webp',
+        alt: '縁側から花火を眺めるタイトル画面',
+        caption: 'タイトル',
+      },
+      {
+        kind: 'image',
+        src: 'works/yoigatari/scene.webp',
+        alt: '縁側の人物と、会話の選択肢',
+        caption: '選択肢',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: ['全コミットを Claude Code と共同で作成しました。'],
@@ -410,6 +558,20 @@ export const works: Work[] = [
       '未来の値が漏れないことを、注意ではなくエンジンの API の形で守った。now より後を返す関数を作らず、UI がデータ層を読めないことをアーキテクチャテストで止める（ADR-0005）',
       '価格は整数、時刻は UTC で扱う（ADR-0010）。セッションはイベント列で保存する（ADR-0009）',
       '純粋なエンジン / Worker / UI の3層に分けた（ADR-0012）',
+    ],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/fxsim/replay.mp4',
+        alt: '過去の値動きを早送りで再生し、買い注文を入れる様子',
+        caption: 'リプレイと注文（テスト用の合成データ）',
+      },
+      {
+        kind: 'image',
+        src: 'works/fxsim/replay.webp',
+        alt: 'チャートと注文パネルのリプレイ画面',
+        caption: 'リプレイ画面',
+      },
     ],
     ai: {
       tools: ['Claude Code'],
@@ -443,6 +605,32 @@ export const works: Work[] = [
       'Stryker',
     ],
     role: ['方向づけ', 'ADR 級の判断', '人のレビューが要る変更のマージ', '問題への署名'],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/dsstudy/exercise.mp4',
+        alt: '二項分布の演習でヒントを開き、答えを入れて正解する様子',
+        caption: '演習',
+      },
+      {
+        kind: 'image',
+        src: 'works/dsstudy/home.webp',
+        alt: '今日のセッションと次のレッスンを示すホーム',
+        caption: 'ホーム',
+      },
+      {
+        kind: 'image',
+        src: 'works/dsstudy/lesson.webp',
+        alt: '二項分布の解説ページ。数式付き',
+        caption: '解説',
+      },
+      {
+        kind: 'image',
+        src: 'works/dsstudy/units.webp',
+        alt: 'ユニットの一覧',
+        caption: 'ユニット一覧',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: [
@@ -466,6 +654,26 @@ export const works: Work[] = [
       '画像・音声ファイルを使わず、ドット絵はプログラムで生成し、効果音は Web Audio で合成しました。ゲームロジックは React に依存しない reducer にまとめ、自動プレイでバランスを確かめています。',
     ],
     tech: ['TypeScript', 'React', 'Vite', 'Canvas', 'Web Audio', 'Vitest'],
+    media: [
+      {
+        kind: 'video',
+        src: 'works/ore-gacha/mining.mp4',
+        alt: '地面を掘り進み、鉱石を拾う様子',
+        caption: '採掘',
+      },
+      {
+        kind: 'image',
+        src: 'works/ore-gacha/surface.webp',
+        alt: '地上の拠点と、掘り始めの画面',
+        caption: '地上',
+      },
+      {
+        kind: 'image',
+        src: 'works/ore-gacha/underground.webp',
+        alt: '地下を照らしながら掘り進んだ画面',
+        caption: '地下',
+      },
+    ],
     ai: {
       tools: ['Claude Code'],
       description: ['Claude Code で初版を作りました。'],

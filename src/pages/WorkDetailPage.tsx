@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
+import { DiagramFigure } from '../components/DiagramFigure'
 import { MediaGallery } from '../components/MediaGallery'
+import { diagramsBySlug } from '../data/diagrams'
 import { findWork, neighbors, TIER_LABELS, type Work } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import { paths } from '../lib/paths'
@@ -40,6 +42,7 @@ export function WorkDetailPage() {
 function WorkDetail({ work }: { work: Work }) {
   const ref = useReveal<HTMLElement>()
   const { prev, next } = neighbors(work.slug)
+  const diagrams = diagramsBySlug[work.slug]
 
   return (
     <article ref={ref} className="page detail">
@@ -94,6 +97,14 @@ function WorkDetail({ work }: { work: Work }) {
               ))}
             </ul>
           </Block>
+
+          {diagrams && diagrams.length > 0 && (
+            <Block title="設計図" en="diagrams">
+              {diagrams.map((d) => (
+                <DiagramFigure key={d.title} diagram={d} />
+              ))}
+            </Block>
+          )}
 
           {work.decisions && (
             <Block title="設計で決めたこと" en="decisions">

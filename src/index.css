@@ -641,8 +641,17 @@ main:focus {
 .media-gallery {
   display: grid;
   gap: 1.4rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(45%, 160px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   align-items: start;
+  margin-bottom: 1rem;
+}
+
+.media-gallery__item:first-child {
+  grid-column: 1 / -1;
+}
+
+.media-gallery__item a {
+  display: block;
 }
 
 .media-gallery__item {
@@ -660,6 +669,70 @@ main:focus {
   font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   color: var(--yuki-faint);
+}
+
+.diagram {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 2.4rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram__box {
+  fill: rgba(14, 20, 40, 0.55);
+  stroke: rgba(233, 237, 245, 0.28);
+  stroke-width: 1;
+}
+
+.diagram__label {
+  fill: var(--yuki);
+  font-family: var(--font-jp);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}
+
+.diagram__note {
+  fill: var(--yuki-faint);
+  font-family: var(--font-jp);
+  font-size: 11px;
+}
+
+.diagram__lane {
+  fill: var(--akari);
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.diagram__arrow {
+  fill: none;
+  stroke: var(--akari);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.diagram__head {
+  fill: none;
+  stroke: var(--akari);
+  stroke-width: 1.2;
+}
+
+.diagram figcaption {
+  margin-top: 0.8rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--yuki-faint);
+}
+
+.diagram__title {
+  color: var(--yuki-dim);
 }
 
 .media-placeholder {
