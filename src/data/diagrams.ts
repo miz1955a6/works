@@ -14,7 +14,7 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         {
           title: '画面',
           nodes: [
-            { label: 'React ページ', note: 'Inertia で Laravel とつなぐ' },
+            { label: 'Reactページ', note: 'InertiaでLaravelとつなぐ' },
             { label: 'スマホ表示', note: '打刻・勤怠・修正申請' },
           ],
         },
@@ -60,8 +60,8 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         {
           title: '管理者',
           nodes: [
-            { label: '月の締め', note: '二重実行を DB のロックで防ぐ' },
-            { label: 'CSV 出力', note: '給与・勤務表' },
+            { label: '月の締め', note: '二重実行をDBのロックで防ぐ' },
+            { label: 'CSV出力', note: '給与・勤務表' },
           ],
         },
       ],
@@ -72,10 +72,10 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
     {
       kind: 'layers',
       title: '構成図',
-      caption: '依存は上から下の一方向だけ（ESLint で強制）',
+      caption: '依存は上から下の一方向だけ（ESLintで強制）',
       lanes: [
         { title: 'ui', nodes: [{ label: '画面と地図', note: 'MapLibre。保存データは読むだけ' }] },
-        { title: 'app', nodes: [{ label: '記録の状態と手順', note: '保存は engine に頼む' }] },
+        { title: 'app', nodes: [{ label: '記録の状態と手順', note: '保存はengineに頼む' }] },
         {
           title: 'infra / worker',
           nodes: [
@@ -118,24 +118,24 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
       title: '構成図',
       caption: '編集は元画像を変えず、操作の記録として持つ',
       lanes: [
-        { title: '画面', nodes: [{ label: 'エディタ UI', note: 'React・Konva' }] },
+        { title: '画面', nodes: [{ label: 'エディタUI', note: 'React・Konva' }] },
         {
           title: '編集',
           nodes: [
             { label: '編集コマンド' },
             { label: '編集ドキュメント', note: '加工の順序を固定' },
-            { label: 'Undo 履歴' },
+            { label: 'Undo履歴' },
           ],
         },
         {
           title: '描画・出力',
-          nodes: [{ label: 'プレビュー' }, { label: '原寸の書き出し', note: '画像処理は Worker' }],
+          nodes: [{ label: 'プレビュー' }, { label: '原寸の書き出し', note: '画像処理はWorker' }],
         },
         {
           title: '保存',
           nodes: [
             { label: 'IndexedDB', note: '作業の自動保存' },
-            { label: 'プロジェクトファイル', note: 'ZIP に元画像ごと' },
+            { label: 'プロジェクトファイル', note: 'ZIPに元画像ごと' },
           ],
         },
       ],
@@ -165,20 +165,20 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
       lanes: [
         {
           title: '入力',
-          nodes: [{ label: '対象のアプリ', note: 'Laravel + Inertia + React のソース' }],
+          nodes: [{ label: '対象のアプリ', note: 'Laravel + Inertia + Reactのソース' }],
         },
         {
           title: '解析',
           nodes: [
             { label: 'バージョン検出', note: '依存ファイルだけを読む' },
-            { label: 'PHP の抽出' },
-            { label: 'TS / JS の抽出' },
-            { label: 'Laravel・Inertia の対応付け', note: 'ルート・props・Policy・テスト' },
+            { label: 'PHPの抽出' },
+            { label: 'TS / JSの抽出' },
+            { label: 'Laravel・Inertiaの対応付け', note: 'ルート・props・Policy・テスト' },
           ],
         },
         {
           title: '保存',
-          nodes: [{ label: 'SQLite スナップショット', note: '関係のグラフと手動の記録' }],
+          nodes: [{ label: 'SQLiteスナップショット', note: '関係のグラフと手動の記録' }],
         },
         {
           title: '読解',
@@ -224,7 +224,7 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
           title: '画面',
           nodes: [
             { label: '場面の切り替え' },
-            { label: '各セクション', note: 'React コンポーネント' },
+            { label: '各セクション', note: 'Reactコンポーネント' },
           ],
         },
         {
@@ -243,9 +243,9 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
     {
       kind: 'layers',
       title: '構成図',
-      caption: 'ゲームの規則は DOM を知らない',
+      caption: 'ゲームの規則はDOMを知らない',
       lanes: [
-        { title: '画面', nodes: [{ label: 'ui', note: 'DOM の更新・入力' }] },
+        { title: '画面', nodes: [{ label: 'ui', note: 'DOMの更新・入力' }] },
         { title: '進行', nodes: [{ label: 'game', note: '階・戦闘・報酬' }] },
         {
           title: '規則',
@@ -266,8 +266,8 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         {
           title: '画面',
           nodes: [
-            { label: '管理者', note: '利用者・蔵書・貸出返却' },
-            { label: '利用者', note: '蔵書検索・自分の貸出' },
+            { label: '管理者', note: '利用者・図書・貸出返却' },
+            { label: '利用者', note: '図書検索・自分の貸出' },
           ],
         },
         { title: '受付', nodes: [{ label: 'Controller・Policy', note: 'Inertia + React' }] },
@@ -275,7 +275,7 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
           title: '業務',
           nodes: [
             { label: '貸出', note: '1人5冊・14日・延長なし' },
-            { label: '蔵書・書誌', note: 'ISBN 取得・CSV 一括登録' },
+            { label: '図書・書誌', note: 'ISBN取得・CSV一括登録' },
             { label: '復旧', note: '訂正は取消で記録し、消さない' },
           ],
         },
@@ -295,18 +295,18 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
             { label: '基礎編' },
             { label: '本編' },
             { label: '実践編' },
-            { label: 'React 編' },
+            { label: 'React編' },
           ],
         },
         {
           title: '確かめる',
           nodes: [
-            { label: '演習', note: 'node --test で採点' },
+            { label: '演習', note: 'node --testで採点' },
             { label: '型チェック' },
             { label: '本文の照合', note: '作成者が実行結果と突き合わせる' },
           ],
         },
-        { title: '配る', nodes: [{ label: 'HTML サイト', note: 'Markdown から生成' }] },
+        { title: '配る', nodes: [{ label: 'HTMLサイト', note: 'Markdownから生成' }] },
       ],
     },
     {
@@ -317,10 +317,10 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         {
           title: '進む順',
           nodes: [
-            { label: 'どこから始めるか', note: 'README の確認 5 問' },
-            { label: '基礎編', note: '任意。JS で基礎を確かめ直す' },
-            { label: '本編', note: 'TypeScript の要点' },
-            { label: '実践編・React 編', note: '任意。アプリのコードを読む' },
+            { label: 'どこから始めるか', note: 'READMEの確認5問' },
+            { label: '基礎編', note: '任意。JSで基礎を確かめ直す' },
+            { label: '本編', note: 'TypeScriptの要点' },
+            { label: '実践編・React編', note: '任意。アプリのコードを読む' },
           ],
         },
         {
@@ -345,10 +345,10 @@ export const diagramsBySlug: Readonly<Record<string, readonly Diagram[]>> = {
         {
           title: '受講者',
           nodes: [
-            { label: '基礎編', note: 'Docker から CRUD・認証まで' },
+            { label: '基礎編', note: 'DockerからCRUD・認証まで' },
             { label: '発展編', note: 'テストを安全網に改善' },
             { label: '実務力編', note: '負荷・セキュリティ' },
-            { label: 'フロントエンド編', note: 'React + Inertia へ' },
+            { label: 'フロントエンド編', note: 'React + Inertiaへ' },
           ],
         },
       ],

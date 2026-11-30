@@ -35,7 +35,7 @@ export function WorkDetailPage() {
   const { slug = '' } = useParams()
   const work = findWork(slug)
   if (!work) return <NotFoundPage />
-  // slug ごとに作り直して、表示のフェードインをやり直す
+  // slugごとに作り直して、表示のフェードインをやり直す
   return <WorkDetail key={work.slug} work={work} />
 }
 
