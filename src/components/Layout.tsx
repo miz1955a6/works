@@ -1,39 +1,34 @@
-import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { paths } from '../lib/paths'
+import { WinterSky } from './WinterSky'
 
 export function Layout() {
   return (
     <>
+      <WinterSky />
       <a className="skip-link" href="#main">
         本文へ移動
       </a>
       <header className="site-header">
-        <div className="container site-header__inner">
-          <NavLink to={paths.home} className="site-title" end>
-            miz の作品
-          </NavLink>
-          <nav aria-label="サイト">
-            <ul className="site-nav">
-              <li>
-                <NavLink to={paths.projects}>作品一覧</NavLink>
-              </li>
-              <li>
-                <NavLink to={paths.aiDev}>AI駆動開発の進め方</NavLink>
-              </li>
-            </ul>
-          </nav>
-        </div>
+        <Link to={paths.home} className="site-title">
+          miz <em>— works</em>
+        </Link>
+        <nav aria-label="サイト">
+          <ul className="site-nav">
+            <li>
+              <NavLink to={paths.projects}>作品</NavLink>
+            </li>
+            <li>
+              <NavLink to={paths.process}>作り方</NavLink>
+            </li>
+          </ul>
+        </nav>
       </header>
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="site-footer">
-        <div className="container">
-          <p>
-            このサイトも Claude Code と作り、ESLint・Vitest・型検査を CI
-            で通してから公開しています。
-          </p>
-        </div>
+        <p>miz — works, winter 2026</p>
       </footer>
       <ScrollRestoration />
     </>

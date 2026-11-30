@@ -1,9 +1,9 @@
 /**
- * 「AI駆動開発の進め方」ページの内容。
+ * 「作り方」ページの内容。
  * 材料: ai-dev-playbook（標準 v1.12.1、振り返り3件、決定記録19件）、PunchLog と DSStudy の振り返り。
  */
 
-export interface AiDevSection {
+export interface ProcessSection {
   id: string
   title: string
   lead?: string
@@ -17,15 +17,15 @@ export interface AiDevSection {
   extra?: { title: string; bullets: string[] }
 }
 
-export const aiDevIntro = {
-  title: 'AIに実装を任せ、品質は仕組みで担保する',
+export const processIntro = {
+  title: '決めてから任せ、確かめてから出す。',
   paragraphs: [
-    '私の作品は、基本的に AI コーディングエージェント（Claude Code、Codex）に実装を任せて作っています。',
-    'そのうえで、何を作るか、どこまで任せるか、出てきたものをどう確かめるかは自分で決め、仕組みにしています。このページでは、そのやり方と、実際に運用して分かったことを紹介します。',
+    '作品の多くは、コーディングエージェント（Claude Code、Codex）に実装を任せて作っています。そのぶん、何を作るか、どこまで任せるか、出来たものをどう確かめるかは自分で決め、仕組みにしてきました。',
+    'ここでは、その進め方と、続けてみて分かったことを書き留めます。',
   ],
 }
 
-export const aiDevSections: AiDevSection[] = [
+export const processSections: ProcessSection[] = [
   {
     id: 'decide-first',
     title: '作る前に決める',
@@ -78,13 +78,13 @@ export const aiDevSections: AiDevSection[] = [
   {
     id: 'machine-enforced',
     title: 'ルールは「機械で止まるか」で分ける',
-    lead: 'ルールごとに、次の印を付けています。',
+    lead: 'ルールごとに、次の区分を付けています。',
     table: {
-      head: ['印', '意味'],
+      head: ['区分', '意味'],
       rows: [
-        ['🔒', '破ると機械が止める'],
-        ['🔎', '機械が検出はするが、進行は止めない'],
-        ['👤', '人が守る。再発する前提で扱う'],
+        ['止める', '破ると機械が止める'],
+        ['知らせる', '機械が検出はするが、進行は止めない'],
+        ['人が守る', '再発する前提で扱う'],
       ],
     },
     after: [
@@ -93,7 +93,7 @@ export const aiDevSections: AiDevSection[] = [
   },
   {
     id: 'second-eyes',
-    title: 'AIの出力は「別の目」で確かめる',
+    title: '出来たものは「別の目」で確かめる',
     lead: 'AIが書いたものは、書いた本人（同じAI）に見直させても、同じ思い込みを通してしまいます。実際にあった例です。',
     bullets: [
       '断定の誤り: PunchLog の振り返りの初稿に、確認していない断定が10件以上あった（PR数、レビュー指摘数など）。別のレビューに通して初めて見つかった。画面の文言や README にも、コードと食い違う記述があった',

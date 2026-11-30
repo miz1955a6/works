@@ -2,18 +2,21 @@
 export const TIERS = ['featured', 'listed', 'introOnly'] as const
 export type Tier = (typeof TIERS)[number]
 
-export const TIER_LABELS: Record<Tier, { title: string; description: string }> = {
+export const TIER_LABELS: Record<Tier, { title: string; en: string; description: string }> = {
   featured: {
     title: '主な作品',
-    description: '設計の判断と品質の担保まで、詳しく紹介している作品です。',
+    en: 'selected works',
+    description: '設計の判断から品質の確かめ方まで、詳しく紹介しています。',
   },
   listed: {
     title: 'そのほかの作品',
-    description: '作品やツール、教材です。',
+    en: 'other works',
+    description: '小さな作品やツール、教材です。',
   },
   introOnly: {
-    title: '紹介のみの作品',
-    description: 'コードは公開せず、内容と設計の考え方を紹介しています。',
+    title: '覚え書き',
+    en: 'notes',
+    description: 'コードは公開せず、内容と考え方だけを紹介しています。',
   },
 }
 

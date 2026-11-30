@@ -4,13 +4,18 @@ import { pageTitle } from '../lib/title'
 
 export function NotFoundPage() {
   return (
-    <div className="container page">
+    <div className="page">
       <title>{pageTitle('ページが見つかりません')}</title>
-      <h1>ページが見つかりません</h1>
-      <p>
-        URL が変わったか、ページが削除された可能性があります。
-        <Link to={paths.projects}>作品一覧</Link>から探してください。
-      </p>
+      <section className="chapter chapter--head chapter--last">
+        <div className="chapter__aside" />
+        <div className="chapter__body">
+          <h1 className="lead">ページが見つかりません</h1>
+          <p className="text">
+            雪に埋もれてしまったようです。<Link to={paths.projects}>作品の目録</Link>
+            から探してください。
+          </p>
+        </div>
+      </section>
     </div>
   )
 }

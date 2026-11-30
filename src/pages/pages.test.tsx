@@ -5,31 +5,49 @@ import { works } from '../data'
 import { renderAt } from '../test/render'
 
 describe('トップ', () => {
-  it('主な作品4件と、進め方ページへの入口がある', async () => {
+  it('区分ごとの目録に、すべての作品が並ぶ', async () => {
     renderAt('/')
-    const section = await screen.findByRole('region', { name: '主な作品' })
-    expect(within(section).getAllByRole('article')).toHaveLength(4)
-    expect(screen.getByRole('link', { name: '進め方を読む' })).toHaveAttribute(
+    expect(await screen.findByRole('heading', { level: 1, name: '作品集' })).toBeInTheDocument()
+    const featured = screen.getByRole('region', { name: '主な作品' })
+    expect(within(featured).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(featured).getByRole('link', { name: /PunchLog/ })).toHaveAttribute(
       'href',
-      '/ai-driven-development',
+      '/projects/punchlog',
     )
+    const total = ['主な作品', 'そのほかの作品', '覚え書き']
+      .map((name) => within(screen.getByRole('region', { name })).getAllByRole('listitem').length)
+      .reduce((a, b) => a + b, 0)
+    expect(total).toBe(works.length)
   })
 
-  it('作品カードから詳細ページへ移動できる', async () => {
+  it('作り方のページへ進める', async () => {
     const user = userEvent.setup()
     renderAt('/')
-    await user.click(await screen.findByRole('link', { name: 'PunchLog' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'PunchLog' })).toBeInTheDocument()
+    await user.click(await screen.findByRole('link', { name: '作り方を読む' }))
+    expect(await screen.findByRole('heading', { level: 1, name: '作り方' })).toBeInTheDocument()
+  })
+
+  it('目録から作品ページへ移動できる', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(await screen.findByRole('link', { name: /untrodden/ }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'untrodden' })).toBeInTheDocument()
+  })
+
+  it('道具の名前を前面に出さない（作り方ページにだけ書く）', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1 })
+    expect(document.body.textContent).not.toMatch(/Claude|Codex|ChatGPT|AI駆動/)
   })
 })
 
-describe('作品一覧', () => {
+describe('作品の目録', () => {
   it('すべての作品が区分ごとに並ぶ', async () => {
     renderAt('/projects')
-    expect(await screen.findByRole('heading', { level: 1, name: '作品一覧' })).toBeInTheDocument()
-    expect(screen.getAllByRole('article')).toHaveLength(works.length)
-    for (const name of ['主な作品', 'そのほかの作品', '紹介のみの作品']) {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: '作品' })).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(works.length)
+    for (const name of ['主な作品', 'そのほかの作品', '覚え書き']) {
+      expect(screen.getByRole('heading', { level: 2, name: new RegExp(name) })).toBeInTheDocument()
     }
   })
 })
@@ -38,22 +56,24 @@ describe('作品ページ', () => {
   it.each(works.map((w) => [w.slug, w] as const))('%s が表示できる', async (slug, w) => {
     renderAt(`/projects/${slug}`)
     expect(await screen.findByRole('heading', { level: 1, name: w.title })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'AIの使い方' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /作り方/ })).toBeInTheDocument()
     expect(screen.getByText(w.tagline)).toBeInTheDocument()
   })
 
   it('主な作品は型どおりの見出しを持つ', async () => {
     renderAt('/projects/punchlog')
     await screen.findByRole('heading', { level: 1, name: 'PunchLog' })
-    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    const headings = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((h) => h.firstChild?.textContent)
     expect(headings).toEqual([
       '概要',
-      '使用技術',
+      '使った技術',
       '設計で決めたこと',
       '自分の役割',
-      'AIの使い方',
-      '品質の担保',
-      'AIの出力を検証して直した例',
+      '作り方',
+      '品質の確かめ方',
+      '確かめて直したこと',
     ])
   })
 
@@ -62,12 +82,20 @@ describe('作品ページ', () => {
     expect(await screen.findByText(/実機での受け入れ確認/)).toBeInTheDocument()
   })
 
-  it('公開URLは新しいタブで開く', async () => {
+  it('公開URLは新しいタブで開き、画面の画像がある', async () => {
     renderAt('/projects/untrodden')
     const link = await screen.findByRole('link', { name: 'アプリを開く' })
     expect(link).toHaveAttribute('href', 'https://miz1955a6.github.io/untrodden/')
     expect(link).toHaveAttribute('target', '_blank')
     expect(screen.getAllByRole('img').length).toBeGreaterThan(0)
+  })
+
+  it('前後の作品へ移ると、その作品が表示される', async () => {
+    const user = userEvent.setup()
+    renderAt('/projects/punchlog')
+    await screen.findByRole('heading', { level: 1, name: 'PunchLog' })
+    await user.click(screen.getByRole('link', { name: /next/ }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'untrodden' })).toBeInTheDocument()
   })
 
   it('存在しない作品は「見つかりません」を出す', async () => {
@@ -78,10 +106,10 @@ describe('作品ページ', () => {
   })
 })
 
-describe('AI駆動開発の進め方', () => {
-  it('6つの手順と役割の節があり、目次から辿れる', async () => {
-    renderAt('/ai-driven-development')
-    await screen.findByRole('heading', { level: 1 })
+describe('作り方', () => {
+  it('7つの節があり、目次から辿れる', async () => {
+    renderAt('/process')
+    await screen.findByRole('heading', { level: 1, name: '作り方' })
     const toc = screen.getByRole('navigation', { name: '目次' })
     const items = within(toc).getAllByRole('link')
     expect(items).toHaveLength(7)
@@ -98,5 +126,12 @@ describe('その他', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'ページが見つかりません' }),
     ).toBeInTheDocument()
+  })
+
+  it('サイト内に AI ツールの署名めいた記述が無い', async () => {
+    renderAt('/projects')
+    await screen.findByRole('heading', { level: 1 })
+    const footer = screen.getByRole('contentinfo')
+    expect(footer.textContent).not.toMatch(/Claude|AI/)
   })
 })
