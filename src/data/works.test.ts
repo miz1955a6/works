@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { findWork, groupedWorks, neighbors, TIERS, works } from '.'
 
 // public/ に置いたファイルの一覧（中身は読み込まない）
-const publicFiles = new Set(Object.keys(import.meta.glob('/public/works/**/*')))
+const publicFiles = new Set([
+  ...Object.keys(import.meta.glob('/public/works/**/*')),
+  ...Object.keys(import.meta.glob('/public/demo/*/index.html')),
+])
 
 describe('作品データ', () => {
   it('slug が重複せず、URL に使える形になっている', () => {
@@ -103,5 +106,14 @@ describe('作品データ', () => {
       'ore-gacha',
       'gemlith',
     ])
+  })
+
+  it('サイト内のデモは public/ に実在する', () => {
+    const demos = works.filter((w) => w.demo)
+    expect(demos.map((w) => w.slug)).toEqual(['natsu-yoi', 'yoigatari'])
+    for (const w of demos) {
+      expect(w.demo).toMatch(/^demo\/[a-z0-9-]+\/$/)
+      expect(publicFiles.has(`/public/${w.demo ?? ''}index.html`), w.slug).toBe(true)
+    }
   })
 })

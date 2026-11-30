@@ -31,7 +31,10 @@ export function WorkList({ works }: { works: readonly Work[] }) {
             </span>
             <Thumb work={w} />
             <span className="work__main">
-              <span className="work__title">{w.title}</span>
+              <span className="work__title">
+                {w.title}
+                {(w.demo ?? w.links?.length) && <span className="work__badge">demo</span>}
+              </span>
               <span className="work__note">{w.tagline}</span>
               <span className="work__meta">{w.tech.slice(0, 3).join(' · ')}</span>
             </span>

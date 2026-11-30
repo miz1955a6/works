@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { DiagramFigure } from '../components/DiagramFigure'
 import { MediaGallery } from '../components/MediaGallery'
 import { diagramsBySlug } from '../data/diagrams'
-import { findWork, neighbors, TIER_LABELS, type Work } from '../data'
+import { assetUrl, findWork, neighbors, TIER_LABELS, type Work } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import { paths } from '../lib/paths'
 import { pageTitle } from '../lib/title'
@@ -62,9 +62,21 @@ function WorkDetail({ work }: { work: Work }) {
           <p className="lead lead--small" data-reveal>
             {work.tagline}
           </p>
-          {work.links && work.links.length > 0 && (
+          {(work.demo ?? work.links?.length) && (
             <ul className="detail__links" data-reveal>
-              {work.links.map((l) => (
+              {work.demo && (
+                <li>
+                  <a
+                    href={assetUrl(work.demo)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="quiet-link"
+                  >
+                    デモを開く
+                  </a>
+                </li>
+              )}
+              {work.links?.map((l) => (
                 <li key={l.url}>
                   <a href={l.url} target="_blank" rel="noreferrer" className="quiet-link">
                     {l.label}

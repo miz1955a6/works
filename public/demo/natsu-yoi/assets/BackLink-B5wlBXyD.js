@@ -1,0 +1,1 @@
+import{j as a}from"./math-DHR5JLsi.js";const n="_back_inh4w_1",t={back:n},e=({tone:s="night"})=>a.jsxs("a",{className:t.back,"data-tone":s,href:"../../index.html",children:[a.jsx("span",{"aria-hidden":"true",children:"←"})," 夏宵へ戻る"]});export{e as B};

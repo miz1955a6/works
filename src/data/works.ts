@@ -480,6 +480,7 @@ export const works: Work[] = [
     title: '夏宵',
     subtitle: 'natsu-yoi',
     tier: 'listed',
+    demo: 'demo/natsu-yoi/',
     thumb: 'works/natsu-yoi/thumb.webp',
     tagline:
       '花火が上がり、スクロールとともに夜が更けていく「宴のあと」がテーマのポートフォリオトップ。',
@@ -630,6 +631,7 @@ export const works: Work[] = [
     title: '宵語り',
     subtitle: 'yoigatari',
     tier: 'listed',
+    demo: 'demo/yoigatari/',
     thumb: 'works/yoigatari/thumb.webp',
     tagline: '夏の宵を舞台に、3Dの人型モデルを影絵として描くビジュアルノベル。',
     summary: [

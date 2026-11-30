@@ -43,6 +43,8 @@ export interface Work {
   tech: string[]
   /** 公開URL・リポジトリなど。ここに入れたものだけがページに出る */
   links?: Link[]
+  /** このサイトの中に置いたデモ（public/ からの相対パス、末尾は /。例: demo/natsu-yoi/） */
+  demo?: string
   /** 目録に出すサムネイル（public/ からの相対パス、16:10）。無ければ題名の頭文字を出す */
   thumb?: string
   /** 画面。空なら公開版では枠を出さない */

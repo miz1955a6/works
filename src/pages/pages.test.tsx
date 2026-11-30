@@ -86,6 +86,13 @@ describe('作品ページ', () => {
     expect(screen.getByRole('img', { name: /^業務の流れ:/ })).toBeInTheDocument()
   })
 
+  it('サイト内のデモへの入口がある', async () => {
+    renderAt('/projects/natsu-yoi')
+    const link = await screen.findByRole('link', { name: 'デモを開く' })
+    expect(link).toHaveAttribute('href', '/demo/natsu-yoi/')
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
   it('未完成の作品は現状を示す', async () => {
     renderAt('/projects/picture-editor')
     expect(await screen.findByText(/実機での受け入れ確認/)).toBeInTheDocument()
