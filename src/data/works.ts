@@ -444,6 +444,7 @@ export const works: Work[] = [
     title: 'Laravel 13 ハンズオン連載',
     subtitle: 'PHP経験者向けの連載教材',
     tier: 'listed',
+    links: [{ label: 'デモを開く', url: 'https://laravel-handson.pages.dev/' }],
     thumb: 'works/laravel-handson/thumb.webp',
     tagline:
       'PHP経験者が、1つのタスク管理アプリを育てながら Laravel を学ぶ連載教材（全40回ほど）。',
@@ -525,7 +526,7 @@ export const works: Work[] = [
     title: '言霊の塔',
     subtitle: 'kotodama-tower',
     tier: 'listed',
-    demo: 'demo/kotodama-tower/',
+    links: [{ label: 'デモを開く', url: 'https://kotodama-tower.pages.dev/' }],
     thumb: 'works/kotodama-tower/thumb.webp',
     tagline: '日本語ローマ字タイピングの上達を目的にした、リズムゲーム要素のあるローグライク。',
     summary: [
